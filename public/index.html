@@ -132,22 +132,23 @@
 
     <!-- FREE VS PRO WORKFLOW COMPARISON -->
     <section class="panel" style="margin-top:24px;padding:22px;">
-      <h2 style="margin:0 0 8px 0;">Free Web Generator vs. AgentRules Pro — Exact Workflow Difference</h2>
-      <p style="margin:0 0 14px 0;opacity:0.8;font-size:14px;">Use this free studio to bootstrap a single repo in your browser. Upgrade to Pro when you maintain multiple repos/teams and want zero-drift CLI syncing, CI verification, and battle-tested slash commands.</p>
+      <h2 style="margin:0 0 8px 0;">Free Web Generator vs. AgentRules Pro — Built for Maintaining Real Repos</h2>
+      <p style="margin:0 0 14px 0;opacity:0.8;font-size:14px;">The free generator helps you bootstrap a new repo once. AgentRules Pro is built for <strong>safely maintaining existing repos</strong> without breaking custom team rules: preview diffs before writing, preserve custom local blocks, auto-backup before overwriting, and roll back in 1 command.</p>
       <div style="overflow-x:auto;">
         <table style="width:100%;border-collapse:collapse;font-size:13.5px;">
           <thead>
             <tr style="border-bottom:1px solid rgba(148,163,184,0.28);text-align:left;">
               <th style="padding:10px 8px;">Workflow Step</th>
               <th style="padding:10px 8px;">Free Web Studio (This Page)</th>
-              <th style="padding:10px 8px;">AgentRules 2027 Pro ($12.99 · $6.99 Launch)</th>
+              <th style="padding:10px 8px;">AgentRules Pro ($12.99 · $6.99 Launch)</th>
             </tr>
           </thead>
           <tbody>
-            <tr style="border-bottom:1px solid rgba(148,163,184,0.14);"><td style="padding:9px 8px;"><strong>Rule Updates Across IDEs</strong></td><td style="padding:9px 8px;">Manual re-visit &amp; copy/download per project</td><td style="padding:9px 8px;">Edit 1 master file → run <code>node sync-agent-rules.mjs</code> to update all 5 IDE targets (incl. GitHub Copilot)</td></tr>
-            <tr style="border-bottom:1px solid rgba(148,163,184,0.14);"><td style="padding:9px 8px;"><strong>CI Drift Detection</strong></td><td style="padding:9px 8px;">Not included</td><td style="padding:9px 8px;"><code>node sync-agent-rules.mjs --check</code> exits non-zero in CI if <code>CLAUDE.md</code> and <code>.cursor/rules</code> drift out of sync</td></tr>
-            <tr style="border-bottom:1px solid rgba(148,163,184,0.14);"><td style="padding:9px 8px;"><strong>Stack Templates</strong></td><td style="padding:9px 8px;">8 starter presets (short overview)</td><td style="padding:9px 8px;">12 deep production stack packs (Next.js 15, FastAPI, Go, Rust, Prisma/SQL, Terraform, Chrome Ext, Monorepo, etc.)</td></tr>
-            <tr><td style="padding:9px 8px;"><strong>Slash Commands &amp; Prompts</strong></td><td style="padding:9px 8px;">Not included</td><td style="padding:9px 8px;">24 ready-to-drop <code>.claude/commands/*.md</code> (<code>/review-pr</code>, <code>/security-audit</code>, <code>/fix-ci</code>, <code>/migration-guard</code>, etc.)</td></tr>
+            <tr style="border-bottom:1px solid rgba(148,163,184,0.14);"><td style="padding:9px 8px;"><strong>Preview Before Overwriting</strong></td><td style="padding:9px 8px;">Manual copy-paste per file</td><td style="padding:9px 8px;"><code>node sync-agent-rules.mjs --diff</code> shows exact line-by-line diff across all 5 IDEs (dry-run)</td></tr>
+            <tr style="border-bottom:1px solid rgba(148,163,184,0.14);"><td style="padding:9px 8px;"><strong>Keep Custom Repo Rules</strong></td><td style="padding:9px 8px;">Manual merge</td><td style="padding:9px 8px;">Auto-preserves <code>&lt;!-- agentrules:custom:start/end --&gt;</code> blocks inside existing IDE files</td></tr>
+            <tr style="border-bottom:1px solid rgba(148,163,184,0.14);"><td style="padding:9px 8px;"><strong>Auto-Backup &amp; 1-Cmd Rollback</strong></td><td style="padding:9px 8px;">Not included</td><td style="padding:9px 8px;">Auto-snapshots into <code>.agentrules-backup/</code> before edits + <code>--restore</code> instant rollback</td></tr>
+            <tr style="border-bottom:1px solid rgba(148,163,184,0.14);"><td style="padding:9px 8px;"><strong>CI Drift Detection</strong></td><td style="padding:9px 8px;">Not included</td><td style="padding:9px 8px;"><code>--check</code> exits 1 in CI if any of the 5 IDE files drift out of sync (incl. GitHub Copilot)</td></tr>
+            <tr><td style="padding:9px 8px;"><strong>Stack Packs &amp; Slash Commands</strong></td><td style="padding:9px 8px;">8 starter presets</td><td style="padding:9px 8px;">12 production stack packs + 24 <code>.claude/commands/*.md</code> + EN/JA guides + unit tests</td></tr>
           </tbody>
         </table>
       </div>
