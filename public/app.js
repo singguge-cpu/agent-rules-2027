@@ -1,0 +1,484 @@
+(() => {
+  const STACKS = {
+    nextjs: {
+      label: 'Next.js 15 / React + TypeScript',
+      testCmd: 'npm test',
+      lintCmd: 'npm run lint && npm run build',
+      globs: '**/*.{ts,tsx,js,jsx}',
+      conventions: [
+        'Use Next.js App Router (`app/`), Server Components by default, and add `"use client"` only at interactive leaves.',
+        'Keep server-only secrets out of `NEXT_PUBLIC_*` variables and validate all Route Handler payloads with Zod.',
+        'Co-locate component tests and avoid unnecessary `useEffect` chains for derived state.'
+      ]
+    },
+    node: {
+      label: 'Node.js / Express / Fastify API',
+      testCmd: 'npm test',
+      lintCmd: 'npm run lint',
+      globs: '**/*.{ts,js,mjs}',
+      conventions: [
+        'Keep controllers thin; put business logic in pure service modules for unit testing.',
+        'Validate every request body, query param, and header explicitly before touching persistence.',
+        'Return structured error responses without leaking stack traces or internal tokens.'
+      ]
+    },
+    python: {
+      label: 'Python 3.12 / FastAPI + uv',
+      testCmd: 'uv run pytest -q',
+      lintCmd: 'uv run ruff check . && uv run mypy .',
+      globs: '**/*.py',
+      conventions: [
+        'Use Pydantic v2 models for all request/response schemas and type annotations on every public function.',
+        'Prefer `async def` only with non-blocking I/O libraries; keep blocking work off the event loop.',
+        'Pin dependencies via `pyproject.toml` / `uv.lock`; avoid ad-hoc `pip install` mutations.'
+      ]
+    },
+    go: {
+      label: 'Go Microservice / Chi / Gin',
+      testCmd: 'go test -race ./...',
+      lintCmd: 'go vet ./... && golangci-lint run',
+      globs: '**/*.go',
+      conventions: [
+        'Pass `context.Context` as the first parameter for every I/O boundary and wrap errors with `fmt.Errorf("...: %w", err)`.',
+        'Keep packages small and cohesive; avoid global mutable state.',
+        'Run `go test -race ./...` before concluding any concurrency or handler change.'
+      ]
+    },
+    rust: {
+      label: 'Rust / Axum / Cargo Workspace',
+      testCmd: 'cargo test',
+      lintCmd: 'cargo clippy --all-targets -- -D warnings',
+      globs: '**/*.rs',
+      conventions: [
+        'Avoid `.unwrap()` and `.expect()` in production paths; propagate typed errors via `thiserror` or `anyhow`.',
+        'Keep borrowing simple and avoid unnecessary `.clone()` in hot loops.',
+        'Ensure `cargo clippy --all-targets -- -D warnings` passes cleanly.'
+      ]
+    },
+    fullstack: {
+      label: 'Full-Stack SaaS (Next.js + Postgres/Prisma)',
+      testCmd: 'npm test',
+      lintCmd: 'npx prisma validate && npm run build',
+      globs: '**/*.{ts,tsx,prisma,sql}',
+      conventions: [
+        'Treat database migrations as append-only; never edit already-applied production migration files.',
+        'Enforce tenant/user ownership checks (`where: { id, userId }`) on every read and write query.',
+        'Use parameterized queries only; never concatenate raw user input into SQL.'
+      ]
+    },
+    vanilla: {
+      label: 'Zero-Dependency Vanilla JS / HTML / CSS',
+      testCmd: 'node --test',
+      lintCmd: 'node --check server.js',
+      globs: '**/*.{js,html,css}',
+      conventions: [
+        'Keep zero runtime npm dependencies and prefer semantic HTML + CSS custom properties.',
+        'Escape untrusted user strings with `textContent` rather than `innerHTML` to prevent XSS.',
+        'Guard optional DOM selectors cleanly so standalone offline exports never throw null dereferences.'
+      ]
+    },
+    mobile: {
+      label: 'React Native / Expo Mobile App',
+      testCmd: 'npm test',
+      lintCmd: 'npx tsc --noEmit && npm run lint',
+      globs: '**/*.{ts,tsx}',
+      conventions: [
+        'Store auth tokens in `expo-secure-store`, never in plain `AsyncStorage`.',
+        'Test both iOS and Android safe-area insets and keyboard avoidance on forms.',
+        'Memoize FlatList item renderers and avoid anonymous inline objects on heavy lists.'
+      ]
+    }
+  };
+
+  const GUARDRAILS = {
+    minimal_diff: {
+      title: 'Strict Minimal Diffs',
+      rule: 'Touch ONLY files directly required for the requested task. Never reformat unrelated files, delete unrelated comments, or opportunistically refactor working modules.'
+    },
+    grounding: {
+      title: 'Anti-Hallucination Grounding',
+      rule: 'Read existing source files, config, and package manifests BEFORE proposing edits. Never invent library APIs, CLI flags, or environment variables without verifying them in the repo.'
+    },
+    tdd: {
+      title: 'Verification Gate',
+      rule: 'Every behavior change must be verified by running the test suite and lint/build commands. Report exact command outputs; never claim a fix works without running verification.'
+    },
+    security: {
+      title: 'Zero-Secrets & Security Hygiene',
+      rule: 'Never hardcode API keys, tokens, or credentials. Never commit `.env*` files. Sanitize user input, enforce authz checks server-side, and use parameterized database queries.'
+    },
+    strict_types: {
+      title: 'Strict Typing & Explicit Errors',
+      rule: 'Avoid `any` or untyped catch-alls. Handle failure states explicitly with actionable error messages and clean HTTP/CLI exit codes.'
+    },
+    commits: {
+      title: 'Small PRs & Conventional Commits',
+      rule: 'Keep changes focused on one logical goal per PR. Use Conventional Commits (`feat:`, `fix:`, `test:`, `docs:`) and summarize breaking changes clearly.'
+    },
+    perf: {
+      title: 'Zero Bloat & Bundle Discipline',
+      rule: 'Do not add heavy third-party packages when standard platform APIs suffice. Keep startup latency and client bundle sizes lean.'
+    },
+    ja_docs: {
+      title: 'Japanese Communication & Review Mode',
+      rule: 'Respond, explain design decisions, and write PR summaries in clear, natural Japanese (日本語) while keeping code identifiers in clean English.'
+    }
+  };
+
+  const I18N = {
+    en: {
+      brandSub: 'Single Source of Truth for AI Coding Agents',
+      navPro: 'Get Pro Pack ($12.99)',
+      heroPill: 'Zero Signup · 100% Browser-Local · Claude Code / Cursor / Codex / Windsurf',
+      heroTitle: 'Write Your AI Coding Rules Once.<br/>Ship Synced Configs to Every IDE.',
+      heroDesc: 'Generate production-grade <code>CLAUDE.md</code>, <code>AGENTS.md</code>, <code>.cursor/rules/project.mdc</code>, and <code>.windsurfrules</code> with anti-hallucination, TDD, and zero-secret guardrails in 10 seconds.',
+      cfgHeading: '1. Stack & Guardrails',
+      lblProject: 'Project / Repo Name',
+      lblStack: 'Tech Stack Preset',
+      lblTestCmd: 'Test Command',
+      lblLintCmd: 'Lint / Build Check',
+      lblArch: 'Key Architecture Constraints (optional)',
+      lblGuardrails: 'Production Safety Guardrails',
+      gMinimal: 'Strict Minimal Diffs (no unrequested refactors)',
+      gGround: 'Anti-Hallucination (read files & docs first)',
+      gTdd: 'Verification Gate (run tests before marking done)',
+      gSec: 'Zero-Secrets & OWASP Input Validation',
+      gTypes: 'Strict Typing & Explicit Error Handling',
+      gCommits: 'Small PRs & Conventional Commits',
+      gPerf: 'Zero Bloat & Bundle Budget Discipline',
+      gJa: 'Japanese Explanations / 日本語レビュー出力モード',
+      btnInstallSh: '⬇ Download 1-Command Installer (setup-agent-rules.sh)',
+      shHint: 'Creates CLAUDE.md, AGENTS.md, .cursor/rules/project.mdc & .windsurfrules in one run.',
+      btnCopy: 'Copy',
+      btnDownload: 'Download',
+      proBadge: 'PRO PRODUCTION PACK · ONE-TIME $12.99 · LIFETIME UPDATES',
+      proTitle: 'Ship 10× Safer AI Code Across Teams & Repos',
+      proDesc: 'Skip writing boilerplate rules from scratch. Get the complete production toolkit engineered for Claude Code, Cursor, Codex, Windsurf, and GitHub Copilot:',
+      proItem1: '✅ <strong>12 Full-Stack Production Rule Packs</strong> (Next.js 15, FastAPI, Go, Rust, Prisma/SQL, Terraform, Chrome Ext, Monorepo & more)',
+      proItem2: '✅ <strong>24 Safe Slash Commands & Prompts</strong> (<code>/review-pr</code>, <code>/security-audit</code>, <code>/write-tests</code>, <code>/fix-ci</code>, <code>/migration-guard</code>, <code>/release-check</code>)',
+      proItem3: '✅ <strong>Real Working Zero-Dep CLI (<code>sync-agent-rules.mjs</code>)</strong> — syncs 5 IDEs from 1 master file + <code>--check</code> flag for CI drift detection',
+      proItem4: '✅ <strong>English + Japanese Templates Included</strong> + Offline Single-File Studio HTML + Commercial Team License',
+      proCta: 'Get AgentRules 2027 Pro Pack →',
+      freeCta: 'Or Grab Free 2027 Solo Builder Pack ($0+)',
+      guarantee: 'Instant ZIP download via Gumroad · Zero subscriptions · Works 100% offline',
+      moreHeading: 'More Zero-Subscription 2027 Web Tools'
+    },
+    ja: {
+      brandSub: 'AIコーディングエージェント用ルール一元生成ツール',
+      navPro: 'Pro完全版 ($12.99)',
+      heroPill: '登録不要・完全ローカル動作 · Claude Code / Cursor / Codex / Windsurf 対応',
+      heroTitle: 'AIコーディング規則を1回設定。<br/>全IDE向け設定ファイルを10秒で同期生成。',
+      heroDesc: '<code>CLAUDE.md</code>・<code>AGENTS.md</code>・<code>.cursor/rules/project.mdc</code>・<code>.windsurfrules</code> をハルシネーション防止・TDD・シークレット漏洩対策付きで一括生成します。',
+      cfgHeading: '1. 技術スタック＆安全ガードレール',
+      lblProject: 'プロジェクト / リポジトリ名',
+      lblStack: '技術スタックプリセット',
+      lblTestCmd: 'テスト実行コマンド',
+      lblLintCmd: 'Lint / ビルド検証コマンド',
+      lblArch: 'アーキテクチャ固有ルール（任意）',
+      lblGuardrails: '本番安全ガードレール',
+      gMinimal: '最小差分ルール（無関係なリファクタリング禁止）',
+      gGround: 'ハルシネーション防止（編集前のファイル確認必須）',
+      gTdd: '検証ゲート（テスト・ビルド通過まで完了報告禁止）',
+      gSec: '機密情報ゼロ＆OWASP入力検証ガード',
+      gTypes: '厳格な型定義と明示的なエラーハンドリング',
+      gCommits: '小規模PR＆Conventional Commits規約',
+      gPerf: '依存肥大化防止＆バンドルサイズ規律',
+      gJa: '日本語レビュー・日本語解説モード（推奨）',
+      btnInstallSh: '⬇ 1コマンド導入スクリプト保存 (setup-agent-rules.sh)',
+      shHint: '実行するだけで4種類の設定ファイルをリポジトリへ自動配置します。',
+      btnCopy: 'コピー',
+      btnDownload: '保存',
+      proBadge: 'PRO エンジニア完全パック · 買い切り $12.99 · 永久アップデート',
+      proTitle: 'Claude Code・Cursor の事故をゼロにする本番ルール一式',
+      proDesc: '毎回ルールをゼロから書く手間を削減。個人開発からチーム開発まで即導入できる実践キット：',
+      proItem1: '✅ <strong>12種類の本番スタック別ルール集</strong>（Next.js 15 / FastAPI / Go / Rust / Prisma / Terraform / モノレポ等）',
+      proItem2: '✅ <strong>24種類の安全なスラッシュコマンド集</strong>（<code>/review-pr</code>・<code>/security-audit</code>・<code>/write-tests</code>・<code>/fix-ci</code> 等）',
+      proItem3: '✅ <strong>ゼロ依存同期CLI（<code>sync-agent-rules.mjs</code>）</strong>— 単一マスターから5ツール一括同期＋CI差分検知 <code>--check</code> 対応',
+      proItem4: '✅ <strong>日本語＆英語テンプレート同梱</strong> ＋ オフライン単一HTML版 ＋ 商用利用OK',
+      proCta: 'AgentRules 2027 Pro パックを入手 →',
+      freeCta: 'まずは無料 2027 個人開発スターターパック ($0+)',
+      guarantee: 'Gumroad即時ZIPダウンロード · 月額課金なし · 完全オフライン利用可能',
+      moreHeading: 'その他の月額ゼロ 2027 Webツール'
+    },
+    zh: {
+      brandSub: 'AI 编程助手规则一键同步生成器',
+      navPro: '获取 Pro 套件 ($12.99)',
+      heroPill: '免注册 · 纯本地运行 · 支持 Claude Code / Cursor / Codex / Windsurf',
+      heroTitle: '配置一次 AI 编程规范，<br/>10 秒同步生成全 IDE 规则文件。',
+      heroDesc: '一键生成生产级 <code>CLAUDE.md</code>、<code>AGENTS.md</code>、<code>.cursor/rules/project.mdc</code> 与 <code>.windsurfrules</code>，内置防幻觉、测试门禁与零密钥泄漏护栏。',
+      cfgHeading: '1. 技术栈与安全护栏',
+      lblProject: '项目 / 仓库名称',
+      lblStack: '技术栈预设',
+      lblTestCmd: '测试命令',
+      lblLintCmd: 'Lint / 构建校验命令',
+      lblArch: '架构补充约束（可选）',
+      lblGuardrails: '生产级安全护栏',
+      gMinimal: '最小改动原则（禁止顺手重构无关文件）',
+      gGround: '防幻觉约束（修改前先读源码与配置）',
+      gTdd: '验证门禁（跑通测试与构建才算完成）',
+      gSec: '零密钥硬编码与 OWASP 输入校验',
+      gTypes: '严格类型约束与显式错误处理',
+      gCommits: '小步 PR 与 Conventional Commits 规范',
+      gPerf: '零冗余依赖与包体积控制',
+      gJa: '日文评审与文档输出模式（日本团队/项目）',
+      btnInstallSh: '⬇ 下载一键部署脚本 (setup-agent-rules.sh)',
+      shHint: '在仓库根目录执行一次即可自动写入全部 4 份同步规则文件。',
+      btnCopy: '复制',
+      btnDownload: '下载',
+      proBadge: 'PRO 生产级完整套件 · 买断 $12.99 · 永久离线可用',
+      proTitle: '让 Claude Code 与 Cursor 稳定交付生产代码',
+      proDesc: '省去反复踩坑写 Prompt 的时间，直接拿走经过验证的多 IDE 规则模板与同步脚本：',
+      proItem1: '✅ <strong>12 套主流技术栈生产规则</strong>（Next.js 15 / FastAPI / Go / Rust / Prisma / Terraform / Monorepo 等）',
+      proItem2: '✅ <strong>24 个高频安全 Slash 命令</strong>（<code>/review-pr</code>、<code>/security-audit</code>、<code>/write-tests</code>、<code>/fix-ci</code> 等）',
+      proItem3: '✅ <strong>零依赖自动同步 CLI（<code>sync-agent-rules.mjs</code>）</strong>— 单源文件同步 5 大工具，支持 CI <code>--check</code> 防漂移',
+      proItem4: '✅ <strong>含英/日双语模板</strong> + 单文件离线版 Studio + 商业项目授权',
+      proCta: '立即获取 AgentRules 2027 Pro 套件 →',
+      freeCta: '或免费领 2027 独立开发者起步包 ($0+)',
+      guarantee: 'Gumroad 付款即刻下载 ZIP · 无订阅费 · 100% 离线运行',
+      moreHeading: '更多零订阅 2027 效率工具'
+    }
+  };
+
+  let activeTab = 'claude';
+  let currentLang = 'en';
+
+  const els = {
+    projectName: document.getElementById('project-name'),
+    stackSelect: document.getElementById('stack-select'),
+    testCmd: document.getElementById('test-cmd'),
+    lintCmd: document.getElementById('lint-cmd'),
+    archNotes: document.getElementById('arch-notes'),
+    guardrailList: document.getElementById('guardrail-list'),
+    ruleCountBadge: document.getElementById('rule-count-badge'),
+    codeOutput: document.getElementById('code-output'),
+    activeFilename: document.getElementById('active-filename'),
+    activeStats: document.getElementById('active-stats'),
+    toast: document.getElementById('toast')
+  };
+
+  function getState() {
+    const stackKey = els.stackSelect.value;
+    const stack = STACKS[stackKey] || STACKS.nextjs;
+    const checked = Array.from(els.guardrailList.querySelectorAll('input:checked')).map((el) => el.value);
+    return {
+      project: (els.projectName.value || 'my-app').trim(),
+      stackKey,
+      stack,
+      testCmd: (els.testCmd.value || stack.testCmd).trim(),
+      lintCmd: (els.lintCmd.value || stack.lintCmd).trim(),
+      archNotes: (els.archNotes.value || '').trim(),
+      guardrails: checked
+    };
+  }
+
+  function buildBody(state) {
+    const lines = [];
+    lines.push(`# ${state.project} — AI Coding Agent Instructions`);
+    lines.push('');
+    lines.push(`> Generated by AgentRules Studio 2027 · Stack: ${state.stack.label}`);
+    lines.push('');
+    lines.push('## 1. Verification Commands (Run Before Finishing)');
+    lines.push('```bash');
+    lines.push(`# Tests\n${state.testCmd}`);
+    lines.push(`# Lint / Build\n${state.lintCmd}`);
+    lines.push('```');
+    lines.push('');
+    lines.push('## 2. Stack Conventions');
+    state.stack.conventions.forEach((c) => lines.push(`- ${c}`));
+    if (state.archNotes) {
+      lines.push(`- **Project Architecture Constraint**: ${state.archNotes}`);
+    }
+    lines.push('');
+    lines.push('## 3. Non-Negotiable Production Guardrails');
+    if (state.guardrails.length === 0) {
+      lines.push('- Follow clean, minimal, well-tested engineering practices.');
+    } else {
+      state.guardrails.forEach((k) => {
+        const g = GUARDRAILS[k];
+        if (g) lines.push(`- **${g.title}**: ${g.rule}`);
+      });
+    }
+    lines.push('');
+    lines.push('## 4. Definition of Done');
+    lines.push('1. All requested changes are implemented with minimal diff footprint.');
+    lines.push(`2. \`${state.testCmd}\` and \`${state.lintCmd}\` pass without new warnings.`);
+    lines.push('3. No secrets, temporary debug logs, or untracked scratch files remain.');
+    return lines.join('\n') + '\n';
+  }
+
+  function generateFiles(state) {
+    const body = buildBody(state);
+    const claude = body;
+    const agents = body.replace('# ' + state.project + ' — AI Coding Agent Instructions', '# AGENTS.md — ' + state.project);
+    const cursor = [
+      '---',
+      `description: "Core engineering & safety rules for ${state.project} (${state.stack.label})"`,
+      `globs: "${state.stack.globs}"`,
+      'alwaysApply: true',
+      '---',
+      '',
+      body
+    ].join('\n');
+    const windsurf = `# Windsurf Rules — ${state.project}\n\n` + body;
+    const cli = `#!/usr/bin/env node
+/**
+ * sync-rules.mjs — Preview Snippet (Full multi-file CLI + CI --check in AgentRules 2027 Pro Pack)
+ * Get the full 12-stack pack + 24 slash commands + CI drift checker:
+ * https://singguge.gumroad.com/l/agent-rules-2027-pro
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+
+const MASTER = 'CLAUDE.md';
+const source = fs.readFileSync(MASTER, 'utf8');
+
+// Sync CLAUDE.md -> AGENTS.md, .cursor/rules/project.mdc, .windsurfrules
+fs.writeFileSync('AGENTS.md', source, 'utf8');
+fs.mkdirSync(path.join('.cursor', 'rules'), { recursive: true });
+fs.writeFileSync(
+  path.join('.cursor', 'rules', 'project.mdc'),
+  \`---\\ndescription: "${state.project} core rules"\\nglobs: "${state.stack.globs}"\\nalwaysApply: true\\n---\\n\\n\${source}\`,
+  'utf8'
+);
+fs.writeFileSync('.windsurfrules', source, 'utf8');
+console.log('Synced rules across Claude Code, Codex, Cursor, and Windsurf!');
+`;
+
+    return {
+      claude: { filename: 'CLAUDE.md', content: claude },
+      agents: { filename: 'AGENTS.md', content: agents },
+      cursor: { filename: 'project.mdc', display: '.cursor/rules/project.mdc', content: cursor },
+      windsurf: { filename: '.windsurfrules', content: windsurf },
+      cli: { filename: 'sync-rules.mjs', content: cli }
+    };
+  }
+
+  function render() {
+    const state = getState();
+    els.ruleCountBadge.textContent = `${state.guardrails.length} active`;
+    const files = generateFiles(state);
+    const active = files[activeTab] || files.claude;
+    els.activeFilename.textContent = active.display || active.filename;
+    els.codeOutput.textContent = active.content;
+    const lines = active.content.split('\n').length;
+    const estTokens = Math.ceil(active.content.length / 4);
+    els.activeStats.textContent = `${lines} lines · ~${estTokens} tokens`;
+  }
+
+  function showToast(msg) {
+    els.toast.textContent = msg;
+    els.toast.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => els.toast.classList.remove('show'), 2200);
+  }
+
+  function downloadText(filename, content) {
+    const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  function applyLang(lang) {
+    currentLang = I18N[lang] ? lang : 'en';
+    const dict = I18N[currentLang];
+    document.querySelectorAll('[data-i18n]').forEach((node) => {
+      const key = node.getAttribute('data-i18n');
+      if (dict[key]) node.innerHTML = dict[key];
+    });
+    document.querySelectorAll('.lang-btn').forEach((b) => {
+      b.classList.toggle('active', b.dataset.lang === currentLang);
+    });
+  }
+
+  // Stack preset change auto-fills commands
+  els.stackSelect.addEventListener('change', () => {
+    const s = STACKS[els.stackSelect.value];
+    if (s) {
+      els.testCmd.value = s.testCmd;
+      els.lintCmd.value = s.lintCmd;
+    }
+    render();
+  });
+
+  [els.projectName, els.testCmd, els.lintCmd, els.archNotes].forEach((el) => {
+    el.addEventListener('input', render);
+  });
+  els.guardrailList.addEventListener('change', render);
+
+  document.querySelectorAll('.tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      activeTab = tab.dataset.target;
+      document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('active', t === tab));
+      render();
+    });
+  });
+
+  document.getElementById('btn-copy').addEventListener('click', async () => {
+    const files = generateFiles(getState());
+    const active = files[activeTab];
+    await navigator.clipboard.writeText(active.content);
+    showToast(`Copied ${active.display || active.filename}`);
+  });
+
+  document.getElementById('btn-download').addEventListener('click', () => {
+    const files = generateFiles(getState());
+    const active = files[activeTab];
+    downloadText(active.filename, active.content);
+    showToast(`Downloaded ${active.filename}`);
+  });
+
+  document.getElementById('btn-download-sh').addEventListener('click', () => {
+    const files = generateFiles(getState());
+    const sh = `#!/usr/bin/env bash
+# Generated by AgentRules Studio 2027 — Multi-IDE AI Coding Rules Installer
+# Upgrade to 12 full stacks + 24 slash commands + CI sync CLI: https://singguge.gumroad.com/l/agent-rules-2027-pro
+set -euo pipefail
+
+mkdir -p .cursor/rules
+
+cat <<'AGENTRULES_EOF' > CLAUDE.md
+${files.claude.content}AGENTRULES_EOF
+
+cat <<'AGENTRULES_EOF' > AGENTS.md
+${files.agents.content}AGENTRULES_EOF
+
+cat <<'AGENTRULES_EOF' > .cursor/rules/project.mdc
+${files.cursor.content}AGENTRULES_EOF
+
+cat <<'AGENTRULES_EOF' > .windsurfrules
+${files.windsurf.content}AGENTRULES_EOF
+
+echo "✅ Installed CLAUDE.md, AGENTS.md, .cursor/rules/project.mdc, and .windsurfrules!"
+`;
+    downloadText('setup-agent-rules.sh', sh);
+    showToast('Downloaded setup-agent-rules.sh');
+  });
+
+  document.querySelectorAll('.lang-btn').forEach((b) => {
+    b.addEventListener('click', () => applyLang(b.dataset.lang));
+  });
+
+  document.getElementById('theme-toggle').addEventListener('click', () => {
+    const root = document.documentElement;
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    document.getElementById('theme-toggle').textContent = next === 'dark' ? '☀️' : '🌙';
+  });
+
+  const qpLang = new URLSearchParams(window.location.search).get('lang');
+  if (qpLang && I18N[qpLang]) {
+    applyLang(qpLang);
+  } else if (navigator.language && navigator.language.startsWith('ja')) {
+    applyLang('ja');
+  } else if (navigator.language && navigator.language.startsWith('zh')) {
+    applyLang('zh');
+  }
+
+  render();
+})();

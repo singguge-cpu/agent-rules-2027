@@ -1,0 +1,12 @@
+{
+  "name": "agent-rules-2027",
+  "version": "1.0.0",
+  "description": "AgentRules Studio 2027 — Multi-IDE AI Coding Rules Generator (CLAUDE.md, AGENTS.md, .cursor/rules/*.mdc, .windsurfrules)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

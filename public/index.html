@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgentRules Studio 2027 — Generate Synced CLAUDE.md, AGENTS.md, Cursor .mdc &amp; Windsurf Rules</title>
+  <meta name="description" content="Free local-first generator that creates synchronized CLAUDE.md, AGENTS.md, .cursor/rules/project.mdc, and .windsurfrules in 10 seconds with production security &amp; TDD guardrails." />
+  <meta property="og:title" content="AgentRules Studio 2027 — Multi-IDE AI Coding Rules Generator" />
+  <meta property="og:description" content="Stop copy-pasting conflicting AI coding rules. Generate synced CLAUDE.md, AGENTS.md, Cursor .mdc, and Windsurf rules in one click." />
+  <meta property="og:image" content="/cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-hex">⬡</span>
+        <div>
+          <strong>AgentRules Studio <span class="badge">2027</span></strong>
+          <span class="brand-sub" data-i18n="brandSub">Single Source of Truth for AI Coding Agents</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="ja">日本語</button>
+          <button type="button" class="lang-btn" data-lang="zh">中文</button>
+        </div>
+        <button type="button" id="theme-toggle" class="icon-btn" title="Toggle Theme">☀️</button>
+        <a href="https://singguge.gumroad.com/l/agent-rules-2027-pro" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-i18n="navPro">Get Pro Pack ($12.99)</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="pill" data-i18n="heroPill">Zero Signup · 100% Browser-Local · Claude Code / Cursor / Codex / Windsurf</span>
+        <h1 data-i18n="heroTitle">Write Your AI Coding Rules Once.<br/>Ship Synced Configs to Every IDE.</h1>
+        <p class="hero-desc" data-i18n="heroDesc">Generate production-grade <code>CLAUDE.md</code>, <code>AGENTS.md</code>, <code>.cursor/rules/project.mdc</code>, and <code>.windsurfrules</code> with anti-hallucination, TDD, and zero-secret guardrails in 10 seconds.</p>
+      </div>
+      <div class="hero-card">
+        <img src="/cover.jpg" alt="AgentRules Studio 2027 synced AI coding rules preview" class="hero-img" />
+      </div>
+    </section>
+
+    <section class="studio-grid">
+      <aside class="panel controls-panel">
+        <div class="panel-header">
+          <h2 data-i18n="cfgHeading">1. Stack &amp; Guardrails</h2>
+          <span class="chip" id="rule-count-badge">6 active</span>
+        </div>
+
+        <div class="field">
+          <label for="project-name" data-i18n="lblProject">Project / Repo Name</label>
+          <input id="project-name" type="text" value="my-saas-app" placeholder="my-saas-app" />
+        </div>
+
+        <div class="field">
+          <label for="stack-select" data-i18n="lblStack">Tech Stack Preset</label>
+          <select id="stack-select">
+            <option value="nextjs">Next.js 15 / React + TypeScript</option>
+            <option value="node">Node.js / Express / Fastify API</option>
+            <option value="python">Python 3.12 / FastAPI + uv</option>
+            <option value="go">Go Microservice / Chi / Gin</option>
+            <option value="rust">Rust / Axum / Cargo Workspace</option>
+            <option value="fullstack">Full-Stack SaaS (Next.js + Postgres/Prisma)</option>
+            <option value="vanilla">Zero-Dependency Vanilla JS / HTML / CSS</option>
+            <option value="mobile">React Native / Expo Mobile App</option>
+          </select>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="test-cmd" data-i18n="lblTestCmd">Test Command</label>
+            <input id="test-cmd" type="text" value="npm test" />
+          </div>
+          <div class="field">
+            <label for="lint-cmd" data-i18n="lblLintCmd">Lint / Build Check</label>
+            <input id="lint-cmd" type="text" value="npm run lint && npm run build" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="arch-notes" data-i18n="lblArch">Key Architecture Constraints (optional)</label>
+          <textarea id="arch-notes" rows="2" placeholder="e.g. App Router only, Drizzle ORM, no runtime CSS-in-JS"></textarea>
+        </div>
+
+        <div class="guardrails-section">
+          <label class="section-label" data-i18n="lblGuardrails">Production Safety Guardrails</label>
+          <div class="toggle-list" id="guardrail-list">
+            <label class="toggle-item"><input type="checkbox" value="minimal_diff" checked /> <span data-i18n="gMinimal">Strict Minimal Diffs (no unrequested refactors)</span></label>
+            <label class="toggle-item"><input type="checkbox" value="grounding" checked /> <span data-i18n="gGround">Anti-Hallucination (read files &amp; docs first)</span></label>
+            <label class="toggle-item"><input type="checkbox" value="tdd" checked /> <span data-i18n="gTdd">Verification Gate (run tests before marking done)</span></label>
+            <label class="toggle-item"><input type="checkbox" value="security" checked /> <span data-i18n="gSec">Zero-Secrets &amp; OWASP Input Validation</span></label>
+            <label class="toggle-item"><input type="checkbox" value="strict_types" checked /> <span data-i18n="gTypes">Strict Typing &amp; Explicit Error Handling</span></label>
+            <label class="toggle-item"><input type="checkbox" value="commits" checked /> <span data-i18n="gCommits">Small PRs &amp; Conventional Commits</span></label>
+            <label class="toggle-item"><input type="checkbox" value="perf" /> <span data-i18n="gPerf">Zero Bloat &amp; Bundle Budget Discipline</span></label>
+            <label class="toggle-item"><input type="checkbox" value="ja_docs" /> <span data-i18n="gJa">Japanese Explanations / 日本語レビュー出力モード</span></label>
+          </div>
+        </div>
+
+        <div class="download-all-box">
+          <button type="button" id="btn-download-sh" class="btn btn-accent btn-full" data-i18n="btnInstallSh">⬇ Download 1-Command Installer (setup-agent-rules.sh)</button>
+          <p class="hint" data-i18n="shHint">Creates CLAUDE.md, AGENTS.md, .cursor/rules/project.mdc &amp; .windsurfrules in one run.</p>
+        </div>
+      </aside>
+
+      <section class="panel preview-panel">
+        <div class="tabs-bar">
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab active" data-target="claude">CLAUDE.md</button>
+            <button type="button" class="tab" data-target="agents">AGENTS.md</button>
+            <button type="button" class="tab" data-target="cursor">.cursor/rules/project.mdc</button>
+            <button type="button" class="tab" data-target="windsurf">.windsurfrules</button>
+            <button type="button" class="tab tab-pro" data-target="cli">sync-rules.mjs ⚡</button>
+          </div>
+          <div class="preview-actions">
+            <button type="button" id="btn-copy" class="btn btn-outline btn-sm" data-i18n="btnCopy">Copy</button>
+            <button type="button" id="btn-download" class="btn btn-outline btn-sm" data-i18n="btnDownload">Download</button>
+          </div>
+        </div>
+        <div class="code-meta">
+          <span id="active-filename">CLAUDE.md</span>
+          <span id="active-stats">0 lines · ~0 tokens</span>
+        </div>
+        <pre class="code-view"><code id="code-output"></code></pre>
+      </section>
+    </section>
+
+    <section class="pro-banner">
+      <div class="pro-left">
+        <span class="pill pill-gold" data-i18n="proBadge">PRO PRODUCTION PACK · ONE-TIME $12.99 · LIFETIME UPDATES</span>
+        <h2 data-i18n="proTitle">Ship 10× Safer AI Code Across Teams &amp; Repos</h2>
+        <p data-i18n="proDesc">Skip writing boilerplate rules from scratch. Get the complete production toolkit engineered for Claude Code, Cursor, Codex, Windsurf, and GitHub Copilot:</p>
+        <ul class="pro-list">
+          <li data-i18n="proItem1">✅ <strong>12 Full-Stack Production Rule Packs</strong> (Next.js 15, FastAPI, Go, Rust, Prisma/SQL, Terraform, Chrome Ext, Monorepo &amp; more)</li>
+          <li data-i18n="proItem2">✅ <strong>24 Safe Slash Commands &amp; Prompts</strong> (<code>/review-pr</code>, <code>/security-audit</code>, <code>/write-tests</code>, <code>/fix-ci</code>, <code>/migration-guard</code>, <code>/release-check</code>)</li>
+          <li data-i18n="proItem3">✅ <strong>Real Working Zero-Dep CLI (<code>sync-agent-rules.mjs</code>)</strong> — syncs 5 IDEs from 1 master file + <code>--check</code> flag for CI drift detection</li>
+          <li data-i18n="proItem4">✅ <strong>English + Japanese Templates Included</strong> + Offline Single-File Studio HTML + Commercial Team License</li>
+        </ul>
+      </div>
+      <div class="pro-right">
+        <div class="price-box">
+          <div class="price-tag"><span class="price-old">$29</span> <strong>$12.99</strong> <span class="price-note">one-time</span></div>
+          <a href="https://singguge.gumroad.com/l/agent-rules-2027-pro" target="_blank" rel="noopener" class="btn btn-primary btn-lg btn-full" data-i18n="proCta">Get AgentRules 2027 Pro Pack →</a>
+          <a href="https://singguge.gumroad.com/l/2027-starter-pack" target="_blank" rel="noopener" class="btn btn-outline btn-full mt-8" data-i18n="freeCta">Or Grab Free 2027 Solo Builder Pack ($0+)</a>
+          <p class="guarantee" data-i18n="guarantee">Instant ZIP download via Gumroad · Zero subscriptions · Works 100% offline</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="more-tools">
+      <h3 data-i18n="moreHeading">More Zero-Subscription 2027 Web Tools</h3>
+      <div class="tools-grid">
+        <a class="tool-card" href="https://focus-os-2027.cloud.run" target="_blank" rel="noopener">
+          <strong>🌱 FocusOS 2027</strong>
+          <span>Local-first 12-week habit heatmap, OKR sliders, savings curve &amp; Pomodoro brown noise.</span>
+        </a>
+        <a class="tool-card" href="https://zeiraku-2027.cloud.run" target="_blank" rel="noopener">
+          <strong>🧾 Zeiraku 2027 (JP Tax)</strong>
+          <span>Japan 2027 Invoice 30% Special Rule simulator &amp; A4 PDF Invoice Maker.</span>
+        </a>
+        <a class="tool-card" href="https://singguge.gumroad.com" target="_blank" rel="noopener">
+          <strong>🛍️ Singguge Indie Store</strong>
+          <span>Browse all offline single-file kits, templates, and commercial source packs.</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>AgentRules Studio 2027 · 100% client-side, zero telemetry, zero data sent to servers.</span>
+      <div class="footer-links">
+        <a href="https://github.com/singguge-cpu" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://bsky.app/profile/wangshirun.bsky.social" target="_blank" rel="noopener">Bluesky</a>
+        <a href="https://singguge.gumroad.com/l/agent-rules-2027-pro" target="_blank" rel="noopener">Pro Pack</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
