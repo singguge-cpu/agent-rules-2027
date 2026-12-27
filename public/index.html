@@ -29,7 +29,7 @@
           <button type="button" class="lang-btn" data-lang="zh">中文</button>
         </div>
         <button type="button" id="theme-toggle" class="icon-btn" title="Toggle Theme">☀️</button>
-        <a href="https://singguge.gumroad.com/l/agent-rules-2027-pro" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-i18n="navPro">Get Pro Pack ($12.99)</a>
+        <a href="https://singguge.gumroad.com/l/agent-rules-2027-pro/LAUNCH7?utm_source=agentrules_app&utm_medium=nav" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-cta="agentrules_pro" data-i18n="navPro">Pro Pack · $6.99 Launch (Code: LAUNCH7)</a>
       </div>
     </div>
   </header>
@@ -37,12 +37,12 @@
   <main class="container">
     <section class="hero">
       <div class="hero-copy">
-        <span class="pill" data-i18n="heroPill">Zero Signup · 100% Browser-Local · Claude Code / Cursor / Codex / Windsurf</span>
+        <span class="pill" data-i18n="heroPill">Zero Signup · 100% Browser-Local Generation · Claude Code / Cursor / Codex / Windsurf</span>
         <h1 data-i18n="heroTitle">Write Your AI Coding Rules Once.<br/>Ship Synced Configs to Every IDE.</h1>
-        <p class="hero-desc" data-i18n="heroDesc">Generate production-grade <code>CLAUDE.md</code>, <code>AGENTS.md</code>, <code>.cursor/rules/project.mdc</code>, and <code>.windsurfrules</code> with anti-hallucination, TDD, and zero-secret guardrails in 10 seconds.</p>
+        <p class="hero-desc" data-i18n="heroDesc">Generate clean <code>CLAUDE.md</code>, <code>AGENTS.md</code>, <code>.cursor/rules/project.mdc</code>, and <code>.windsurfrules</code> with verification commands, minimal-diff, and security guardrails in 10 seconds.</p>
       </div>
       <div class="hero-card">
-        <img src="/cover.jpg" alt="AgentRules Studio 2027 synced AI coding rules preview" class="hero-img" />
+        <img src="/demo-agentrules.gif" onerror="this.src='/cover.jpg'" alt="AgentRules Studio 2027 live recorded workflow demo" class="hero-img" />
       </div>
     </section>
 
@@ -130,42 +130,66 @@
       </section>
     </section>
 
+    <!-- FREE VS PRO WORKFLOW COMPARISON -->
+    <section class="panel" style="margin-top:24px;padding:22px;">
+      <h2 style="margin:0 0 8px 0;">Free Web Generator vs. AgentRules Pro — Exact Workflow Difference</h2>
+      <p style="margin:0 0 14px 0;opacity:0.8;font-size:14px;">Use this free studio to bootstrap a single repo in your browser. Upgrade to Pro when you maintain multiple repos/teams and want zero-drift CLI syncing, CI verification, and battle-tested slash commands.</p>
+      <div style="overflow-x:auto;">
+        <table style="width:100%;border-collapse:collapse;font-size:13.5px;">
+          <thead>
+            <tr style="border-bottom:1px solid rgba(148,163,184,0.28);text-align:left;">
+              <th style="padding:10px 8px;">Workflow Step</th>
+              <th style="padding:10px 8px;">Free Web Studio (This Page)</th>
+              <th style="padding:10px 8px;">AgentRules 2027 Pro ($12.99 · $6.99 Launch)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid rgba(148,163,184,0.14);"><td style="padding:9px 8px;"><strong>Rule Updates Across IDEs</strong></td><td style="padding:9px 8px;">Manual re-visit &amp; copy/download per project</td><td style="padding:9px 8px;">Edit 1 master file → run <code>node sync-agent-rules.mjs</code> to update all 5 IDE targets (incl. GitHub Copilot)</td></tr>
+            <tr style="border-bottom:1px solid rgba(148,163,184,0.14);"><td style="padding:9px 8px;"><strong>CI Drift Detection</strong></td><td style="padding:9px 8px;">Not included</td><td style="padding:9px 8px;"><code>node sync-agent-rules.mjs --check</code> exits non-zero in CI if <code>CLAUDE.md</code> and <code>.cursor/rules</code> drift out of sync</td></tr>
+            <tr style="border-bottom:1px solid rgba(148,163,184,0.14);"><td style="padding:9px 8px;"><strong>Stack Templates</strong></td><td style="padding:9px 8px;">8 starter presets (short overview)</td><td style="padding:9px 8px;">12 deep production stack packs (Next.js 15, FastAPI, Go, Rust, Prisma/SQL, Terraform, Chrome Ext, Monorepo, etc.)</td></tr>
+            <tr><td style="padding:9px 8px;"><strong>Slash Commands &amp; Prompts</strong></td><td style="padding:9px 8px;">Not included</td><td style="padding:9px 8px;">24 ready-to-drop <code>.claude/commands/*.md</code> (<code>/review-pr</code>, <code>/security-audit</code>, <code>/fix-ci</code>, <code>/migration-guard</code>, etc.)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <section class="pro-banner">
       <div class="pro-left">
-        <span class="pill pill-gold" data-i18n="proBadge">PRO PRODUCTION PACK · ONE-TIME $12.99 · LIFETIME UPDATES</span>
-        <h2 data-i18n="proTitle">Ship 10× Safer AI Code Across Teams &amp; Repos</h2>
-        <p data-i18n="proDesc">Skip writing boilerplate rules from scratch. Get the complete production toolkit engineered for Claude Code, Cursor, Codex, Windsurf, and GitHub Copilot:</p>
+        <span class="pill pill-gold" data-i18n="proBadge">7-DAY LAUNCH OFFER (DEC 27 – JAN 3) · FIRST 10 BUYERS · CODE: LAUNCH7</span>
+        <h2 data-i18n="proTitle">Keep Every Repo &amp; AI IDE in Sync Without Copy-Paste Drift</h2>
+        <p data-i18n="proDesc">Skip maintaining four conflicting rule files by hand. Get the complete production toolkit engineered for Claude Code, Cursor, Codex, Windsurf, and GitHub Copilot:</p>
         <ul class="pro-list">
           <li data-i18n="proItem1">✅ <strong>12 Full-Stack Production Rule Packs</strong> (Next.js 15, FastAPI, Go, Rust, Prisma/SQL, Terraform, Chrome Ext, Monorepo &amp; more)</li>
-          <li data-i18n="proItem2">✅ <strong>24 Safe Slash Commands &amp; Prompts</strong> (<code>/review-pr</code>, <code>/security-audit</code>, <code>/write-tests</code>, <code>/fix-ci</code>, <code>/migration-guard</code>, <code>/release-check</code>)</li>
-          <li data-i18n="proItem3">✅ <strong>Real Working Zero-Dep CLI (<code>sync-agent-rules.mjs</code>)</strong> — syncs 5 IDEs from 1 master file + <code>--check</code> flag for CI drift detection</li>
+          <li data-i18n="proItem2">✅ <strong>24 Ready-to-Use Slash Commands</strong> (<code>/review-pr</code>, <code>/security-audit</code>, <code>/write-tests</code>, <code>/fix-ci</code>, <code>/migration-guard</code>, <code>/release-check</code>)</li>
+          <li data-i18n="proItem3">✅ <strong>Zero-Dep CLI (<code>sync-agent-rules.mjs</code>)</strong> — syncs 5 IDEs from 1 master file + <code>--check</code> flag for CI drift detection</li>
           <li data-i18n="proItem4">✅ <strong>English + Japanese Templates Included</strong> + Offline Single-File Studio HTML + Commercial Team License</li>
         </ul>
       </div>
       <div class="pro-right">
         <div class="price-box">
-          <div class="price-tag"><span class="price-old">$29</span> <strong>$12.99</strong> <span class="price-note">one-time</span></div>
-          <a href="https://singguge.gumroad.com/l/agent-rules-2027-pro" target="_blank" rel="noopener" class="btn btn-primary btn-lg btn-full" data-i18n="proCta">Get AgentRules 2027 Pro Pack →</a>
-          <a href="https://singguge.gumroad.com/l/2027-starter-pack" target="_blank" rel="noopener" class="btn btn-outline btn-full mt-8" data-i18n="freeCta">Or Grab Free 2027 Solo Builder Pack ($0+)</a>
-          <p class="guarantee" data-i18n="guarantee">Instant ZIP download via Gumroad · Zero subscriptions · Works 100% offline</p>
+          <div class="price-tag"><span class="price-old">$12.99</span> <strong>$6.99</strong> <span class="price-note">7-day launch (first 10 buyers)</span></div>
+          <a href="https://singguge.gumroad.com/l/agent-rules-2027-pro/LAUNCH7?utm_source=agentrules_app&utm_medium=cta" target="_blank" rel="noopener" class="btn btn-primary btn-lg btn-full" data-cta="agentrules_pro" data-i18n="proCta">Get AgentRules Pro ($6.99 Launch) →</a>
+          <a href="https://singguge.gumroad.com/l/claude-mcp-quickstart-2027?utm_source=agentrules_app&utm_medium=free" target="_blank" rel="noopener" class="btn btn-outline btn-full mt-8" data-cta="dev_quickstart" data-i18n="freeCta">🎁 Grab Free Dev Starter Kit ($0+)</a>
+          <a href="https://singguge.gumroad.com/l/ai-engineering-suite-2027?utm_source=agentrules_app&utm_medium=bundle" target="_blank" rel="noopener" class="btn btn-outline btn-full mt-8" data-cta="suite_3in1">💎 Or All 3 Pro Kits ($39.99)</a>
+          <p class="guarantee" data-i18n="guarantee">Code <code>LAUNCH7</code> valid Dec 27 – Jan 3 (first 10 real buyers) · Regular $12.99 · Instant ZIP download</p>
         </div>
       </div>
     </section>
 
     <section class="more-tools">
-      <h3 data-i18n="moreHeading">More Zero-Subscription 2027 Web Tools</h3>
+      <h3 data-i18n="moreHeading">Complete 2027 AI Developer Toolkit</h3>
       <div class="tools-grid">
-        <a class="tool-card" href="https://focus-os-2027.cloud.run" target="_blank" rel="noopener">
-          <strong>🌱 FocusOS 2027</strong>
-          <span>Local-first 12-week habit heatmap, OKR sliders, savings curve &amp; Pomodoro brown noise.</span>
+        <a class="tool-card" href="https://singguge-cpu.github.io/tokenguard-2027/?utm_source=agentrules_app" target="_blank" rel="noopener">
+          <strong>⚡ TokenGuard Studio 2027 (P1)</strong>
+          <span>Verified Dec 27 official model cost simulator, JSONL log forensics &amp; local HTTP 429 proxy ($14.99 launch).</span>
         </a>
-        <a class="tool-card" href="https://zeiraku-2027.cloud.run" target="_blank" rel="noopener">
-          <strong>🧾 Zeiraku 2027 (JP Tax)</strong>
-          <span>Japan 2027 Invoice 30% Special Rule simulator &amp; A4 PDF Invoice Maker.</span>
+        <a class="tool-card" href="https://singguge-cpu.github.io/mcpshield-2027/?utm_source=agentrules_app" target="_blank" rel="noopener">
+          <strong>🛡️ MCPShield Studio 2027 (P2)</strong>
+          <span>Local MCP &amp; Claude Code static security auditor, 4-IDE converter &amp; PreToolUse hooks ($19.99).</span>
         </a>
-        <a class="tool-card" href="https://singguge.gumroad.com" target="_blank" rel="noopener">
-          <strong>🛍️ Singguge Indie Store</strong>
-          <span>Browse all offline single-file kits, templates, and commercial source packs.</span>
+        <a class="tool-card" href="https://singguge.gumroad.com/?utm_source=agentrules_app" target="_blank" rel="noopener">
+          <strong>🛍️ Developer Storefront</strong>
+          <span>Browse all 5 AI developer toolkits (Free Starter Kit + Pro CLIs + 3-in-1 Suite).</span>
         </a>
       </div>
     </section>
@@ -173,11 +197,11 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span>AgentRules Studio 2027 · 100% client-side, zero telemetry, zero data sent to servers.</span>
+      <span>AgentRules Studio 2027 · Generated rules stay 100% in your browser (never uploaded). Anonymous visit/action counts only.</span>
       <div class="footer-links">
-        <a href="https://github.com/singguge-cpu" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/singguge-cpu/agent-rules-2027" target="_blank" rel="noopener">GitHub (MIT)</a>
         <a href="https://bsky.app/profile/wangshirun.bsky.social" target="_blank" rel="noopener">Bluesky</a>
-        <a href="https://singguge.gumroad.com/l/agent-rules-2027-pro" target="_blank" rel="noopener">Pro Pack</a>
+        <a href="https://singguge.gumroad.com/l/agent-rules-2027-pro/LAUNCH7" target="_blank" rel="noopener">Pro Pack ($6.99 Launch)</a>
       </div>
     </div>
   </footer>

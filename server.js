@@ -13,11 +13,21 @@ const MIME = {
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
   '.png': 'image/png',
+  '.gif': 'image/gif',
+  '.webp': 'image/webp',
+  '.mp4': 'video/mp4',
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
   '.txt': 'text/plain; charset=utf-8',
   '.xml': 'application/xml; charset=utf-8'
 };
+
+const VALID_APPS = new Set(['agentrules', 'tokenguard', 'mcpshield']);
+const VALID_EVS = new Set(['page_view', 'core_action', 'cta_click']);
+function cleanToken(v, fallback = 'unknown') {
+  const s = String(v || '').replace(/[^a-zA-Z0-9._-]/g, '').slice(0, 32);
+  return s || fallback;
+}
 
 const server = http.createServer((req, res) => {
   const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
@@ -26,6 +36,23 @@ const server = http.createServer((req, res) => {
   if (reqPath === '/healthz') {
     res.writeHead(200, { 'Content-Type': 'application/json' });
     res.end(JSON.stringify({ ok: true, service: 'agent-rules-2027' }));
+    return;
+  }
+
+  // Cookieless anonymous funnel counter (app + event + utm_source only; zero PII/IP/content logged)
+  if (reqPath === '/t') {
+    const app = cleanToken(urlObj.searchParams.get('app'), '');
+    const ev = cleanToken(urlObj.searchParams.get('ev'), '');
+    const src = cleanToken(urlObj.searchParams.get('src'), 'direct');
+    const detail = cleanToken(urlObj.searchParams.get('d'), '');
+    if (VALID_APPS.has(app) && VALID_EVS.has(ev)) {
+      console.log(JSON.stringify({ funnel_event: true, ts: new Date().toISOString(), app, ev, src, detail }));
+    }
+    res.writeHead(204, {
+      'Access-Control-Allow-Origin': '*',
+      'Cache-Control': 'no-store'
+    });
+    res.end();
     return;
   }
 

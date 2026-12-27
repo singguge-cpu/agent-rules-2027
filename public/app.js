@@ -128,10 +128,10 @@
   const I18N = {
     en: {
       brandSub: 'Single Source of Truth for AI Coding Agents',
-      navPro: 'Get Pro Pack ($12.99)',
-      heroPill: 'Zero Signup · 100% Browser-Local · Claude Code / Cursor / Codex / Windsurf',
+      navPro: 'Pro Pack · $6.99 Launch (Code: LAUNCH7)',
+      heroPill: 'Zero Signup · 100% Browser-Local Generation · Claude Code / Cursor / Codex / Windsurf',
       heroTitle: 'Write Your AI Coding Rules Once.<br/>Ship Synced Configs to Every IDE.',
-      heroDesc: 'Generate production-grade <code>CLAUDE.md</code>, <code>AGENTS.md</code>, <code>.cursor/rules/project.mdc</code>, and <code>.windsurfrules</code> with anti-hallucination, TDD, and zero-secret guardrails in 10 seconds.',
+      heroDesc: 'Generate clean <code>CLAUDE.md</code>, <code>AGENTS.md</code>, <code>.cursor/rules/project.mdc</code>, and <code>.windsurfrules</code> with verification commands, minimal-diff, and security guardrails in 10 seconds.',
       cfgHeading: '1. Stack & Guardrails',
       lblProject: 'Project / Repo Name',
       lblStack: 'Tech Stack Preset',
@@ -151,24 +151,24 @@
       shHint: 'Creates CLAUDE.md, AGENTS.md, .cursor/rules/project.mdc & .windsurfrules in one run.',
       btnCopy: 'Copy',
       btnDownload: 'Download',
-      proBadge: 'PRO PRODUCTION PACK · ONE-TIME $12.99 · LIFETIME UPDATES',
-      proTitle: 'Ship 10× Safer AI Code Across Teams & Repos',
-      proDesc: 'Skip writing boilerplate rules from scratch. Get the complete production toolkit engineered for Claude Code, Cursor, Codex, Windsurf, and GitHub Copilot:',
+      proBadge: '7-DAY LAUNCH OFFER (DEC 27 – JAN 3) · FIRST 10 BUYERS · CODE: LAUNCH7',
+      proTitle: 'Keep Every Repo & AI IDE in Sync Without Copy-Paste Drift',
+      proDesc: 'Skip maintaining four conflicting rule files by hand. Get the complete production toolkit engineered for Claude Code, Cursor, Codex, Windsurf, and GitHub Copilot:',
       proItem1: '✅ <strong>12 Full-Stack Production Rule Packs</strong> (Next.js 15, FastAPI, Go, Rust, Prisma/SQL, Terraform, Chrome Ext, Monorepo & more)',
-      proItem2: '✅ <strong>24 Safe Slash Commands & Prompts</strong> (<code>/review-pr</code>, <code>/security-audit</code>, <code>/write-tests</code>, <code>/fix-ci</code>, <code>/migration-guard</code>, <code>/release-check</code>)',
-      proItem3: '✅ <strong>Real Working Zero-Dep CLI (<code>sync-agent-rules.mjs</code>)</strong> — syncs 5 IDEs from 1 master file + <code>--check</code> flag for CI drift detection',
+      proItem2: '✅ <strong>24 Ready-to-Use Slash Commands</strong> (<code>/review-pr</code>, <code>/security-audit</code>, <code>/write-tests</code>, <code>/fix-ci</code>, <code>/migration-guard</code>, <code>/release-check</code>)',
+      proItem3: '✅ <strong>Zero-Dep CLI (<code>sync-agent-rules.mjs</code>)</strong> — syncs 5 IDEs from 1 master file + <code>--check</code> flag for CI drift detection',
       proItem4: '✅ <strong>English + Japanese Templates Included</strong> + Offline Single-File Studio HTML + Commercial Team License',
-      proCta: 'Get AgentRules 2027 Pro Pack →',
-      freeCta: 'Or Grab Free 2027 Solo Builder Pack ($0+)',
-      guarantee: 'Instant ZIP download via Gumroad · Zero subscriptions · Works 100% offline',
-      moreHeading: 'More Zero-Subscription 2027 Web Tools'
+      proCta: 'Get AgentRules Pro ($6.99 Launch) →',
+      freeCta: '🎁 Grab Free Dev Starter Kit ($0+)',
+      guarantee: 'Code <code>LAUNCH7</code> valid Dec 27 – Jan 3 (first 10 real buyers) · Regular $12.99 · Instant ZIP download',
+      moreHeading: 'Complete 2027 AI Developer Toolkit'
     },
     ja: {
       brandSub: 'AIコーディングエージェント用ルール一元生成ツール',
-      navPro: 'Pro完全版 ($12.99)',
-      heroPill: '登録不要・完全ローカル動作 · Claude Code / Cursor / Codex / Windsurf 対応',
+      navPro: 'Pro版 初回 $6.99 (コード: LAUNCH7)',
+      heroPill: '登録不要・ブラウザ完結生成 · Claude Code / Cursor / Codex / Windsurf 対応',
       heroTitle: 'AIコーディング規則を1回設定。<br/>全IDE向け設定ファイルを10秒で同期生成。',
-      heroDesc: '<code>CLAUDE.md</code>・<code>AGENTS.md</code>・<code>.cursor/rules/project.mdc</code>・<code>.windsurfrules</code> をハルシネーション防止・TDD・シークレット漏洩対策付きで一括生成します。',
+      heroDesc: '<code>CLAUDE.md</code>・<code>AGENTS.md</code>・<code>.cursor/rules/project.mdc</code>・<code>.windsurfrules</code> を検証コマンド・最小差分・シークレット対策付きで一括生成します。',
       cfgHeading: '1. 技術スタック＆安全ガードレール',
       lblProject: 'プロジェクト / リポジトリ名',
       lblStack: '技術スタックプリセット',
@@ -188,24 +188,24 @@
       shHint: '実行するだけで4種類の設定ファイルをリポジトリへ自動配置します。',
       btnCopy: 'コピー',
       btnDownload: '保存',
-      proBadge: 'PRO エンジニア完全パック · 買い切り $12.99 · 永久アップデート',
-      proTitle: 'Claude Code・Cursor の事故をゼロにする本番ルール一式',
-      proDesc: '毎回ルールをゼロから書く手間を削減。個人開発からチーム開発まで即導入できる実践キット：',
+      proBadge: '7日間初回割引 (12/27〜1/3) · 先着10名 · コード: LAUNCH7',
+      proTitle: '複数IDEのルール差分・コピペ事故をCLIとCIで自動防止',
+      proDesc: '個人開発からチーム開発まで即導入できる多IDEルール同期CLI＋本番パック一式：',
       proItem1: '✅ <strong>12種類の本番スタック別ルール集</strong>（Next.js 15 / FastAPI / Go / Rust / Prisma / Terraform / モノレポ等）',
-      proItem2: '✅ <strong>24種類の安全なスラッシュコマンド集</strong>（<code>/review-pr</code>・<code>/security-audit</code>・<code>/write-tests</code>・<code>/fix-ci</code> 等）',
+      proItem2: '✅ <strong>24種類の実践スラッシュコマンド集</strong>（<code>/review-pr</code>・<code>/security-audit</code>・<code>/write-tests</code>・<code>/fix-ci</code> 等）',
       proItem3: '✅ <strong>ゼロ依存同期CLI（<code>sync-agent-rules.mjs</code>）</strong>— 単一マスターから5ツール一括同期＋CI差分検知 <code>--check</code> 対応',
       proItem4: '✅ <strong>日本語＆英語テンプレート同梱</strong> ＋ オフライン単一HTML版 ＋ 商用利用OK',
-      proCta: 'AgentRules 2027 Pro パックを入手 →',
-      freeCta: 'まずは無料 2027 個人開発スターターパック ($0+)',
-      guarantee: 'Gumroad即時ZIPダウンロード · 月額課金なし · 完全オフライン利用可能',
-      moreHeading: 'その他の月額ゼロ 2027 Webツール'
+      proCta: 'AgentRules Pro を入手 ($6.99 初回) →',
+      freeCta: '🎁 無料 開発者スターターキット ($0+)',
+      guarantee: 'コード <code>LAUNCH7</code> は 12/27〜1/3 先着10名限定（通常 $12.99）· 即時ZIPダウンロード',
+      moreHeading: '2027 AI開発者ツール一式'
     },
     zh: {
       brandSub: 'AI 编程助手规则一键同步生成器',
-      navPro: '获取 Pro 套件 ($12.99)',
-      heroPill: '免注册 · 纯本地运行 · 支持 Claude Code / Cursor / Codex / Windsurf',
+      navPro: 'Pro 套件 · 首发 $6.99 (码: LAUNCH7)',
+      heroPill: '免注册 · 浏览器本地生成 · 支持 Claude Code / Cursor / Codex / Windsurf',
       heroTitle: '配置一次 AI 编程规范，<br/>10 秒同步生成全 IDE 规则文件。',
-      heroDesc: '一键生成生产级 <code>CLAUDE.md</code>、<code>AGENTS.md</code>、<code>.cursor/rules/project.mdc</code> 与 <code>.windsurfrules</code>，内置防幻觉、测试门禁与零密钥泄漏护栏。',
+      heroDesc: '一键生成 <code>CLAUDE.md</code>、<code>AGENTS.md</code>、<code>.cursor/rules/project.mdc</code> 与 <code>.windsurfrules</code>，内置测试命令、最小改动与安全护栏。',
       cfgHeading: '1. 技术栈与安全护栏',
       lblProject: '项目 / 仓库名称',
       lblStack: '技术栈预设',
@@ -225,17 +225,17 @@
       shHint: '在仓库根目录执行一次即可自动写入全部 4 份同步规则文件。',
       btnCopy: '复制',
       btnDownload: '下载',
-      proBadge: 'PRO 生产级完整套件 · 买断 $12.99 · 永久离线可用',
-      proTitle: '让 Claude Code 与 Cursor 稳定交付生产代码',
-      proDesc: '省去反复踩坑写 Prompt 的时间，直接拿走经过验证的多 IDE 规则模板与同步脚本：',
+      proBadge: '7 天首发优惠 (12/27–1/3) · 首批限 10 名 · 码: LAUNCH7',
+      proTitle: '用零依赖 CLI + CI 防漂移，告别多 IDE 规则手动复制',
+      proDesc: '单源文件同步 5 大 AI 编程工具，附 12 套生产技术栈规则与 24 个 Slash 命令：',
       proItem1: '✅ <strong>12 套主流技术栈生产规则</strong>（Next.js 15 / FastAPI / Go / Rust / Prisma / Terraform / Monorepo 等）',
       proItem2: '✅ <strong>24 个高频安全 Slash 命令</strong>（<code>/review-pr</code>、<code>/security-audit</code>、<code>/write-tests</code>、<code>/fix-ci</code> 等）',
       proItem3: '✅ <strong>零依赖自动同步 CLI（<code>sync-agent-rules.mjs</code>）</strong>— 单源文件同步 5 大工具，支持 CI <code>--check</code> 防漂移',
       proItem4: '✅ <strong>含英/日双语模板</strong> + 单文件离线版 Studio + 商业项目授权',
-      proCta: '立即获取 AgentRules 2027 Pro 套件 →',
-      freeCta: '或免费领 2027 独立开发者起步包 ($0+)',
-      guarantee: 'Gumroad 付款即刻下载 ZIP · 无订阅费 · 100% 离线运行',
-      moreHeading: '更多零订阅 2027 效率工具'
+      proCta: '获取 AgentRules Pro ($6.99 首发) →',
+      freeCta: '🎁 免费领程序员 Starter Kit ($0+)',
+      guarantee: '码 <code>LAUNCH7</code> 有效期 12/27–1/3（限首批 10 名真实客户）· 原价 $12.99 · 即时下载 ZIP',
+      moreHeading: '2027 AI 开发者完整工具套件'
     }
   };
 
@@ -480,5 +480,26 @@ echo "✅ Installed CLAUDE.md, AGENTS.md, .cursor/rules/project.mdc, and .windsu
     applyLang('zh');
   }
 
+  // Cookieless anonymous visit/feature counter (generated rules stay 100% local)
+  const SRC_TAG = (new URLSearchParams(window.location.search).get('utm_source') || new URLSearchParams(window.location.search).get('src') || 'direct').slice(0, 32);
+  let coreActionTracked = false;
+  function trackEvent(ev, detail = '') {
+    try {
+      const q = new URLSearchParams({ app: 'agentrules', ev, src: SRC_TAG, d: detail.slice(0, 32) });
+      fetch(`/t?${q.toString()}`, { keepalive: true }).catch(() => {});
+    } catch {}
+  }
+
+  ['btn-copy', 'btn-download', 'btn-download-sh'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('click', () => {
+      if (!coreActionTracked) { coreActionTracked = true; trackEvent('core_action', id); }
+    });
+  });
+  document.querySelectorAll('a[data-cta]').forEach((a) => {
+    a.addEventListener('click', () => trackEvent('cta_click', a.dataset.cta || 'gumroad'));
+  });
+
   render();
+  trackEvent('page_view');
 })();
