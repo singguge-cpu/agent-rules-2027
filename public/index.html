@@ -40,13 +40,18 @@
         <span class="pill" data-i18n="heroPill">Zero Signup · 100% Browser-Local Generation · Claude Code / Cursor / Codex / Windsurf</span>
         <h1 data-i18n="heroTitle">Write Your AI Coding Rules Once.<br/>Ship Synced Configs to Every IDE.</h1>
         <p class="hero-desc" data-i18n="heroDesc">Generate clean <code>CLAUDE.md</code>, <code>AGENTS.md</code>, <code>.cursor/rules/project.mdc</code>, and <code>.windsurfrules</code> with verification commands, minimal-diff, and security guardrails in 10 seconds.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
+          <a href="#studio-main" class="btn btn-accent btn-sm" data-i18n="heroTry">Try Free Generator ↓</a>
+          <a href="#free-vs-pro" class="btn btn-outline btn-sm" data-i18n="heroDiff">Free vs. Pro CLI</a>
+          <a href="https://singguge.gumroad.com/l/claude-mcp-quickstart-2027?utm_source=agentrules_app&utm_medium=hero_free" target="_blank" rel="noopener" class="btn btn-outline btn-sm" data-cta="dev_quickstart" data-i18n="heroFreeKit">🎁 Free Starter Kit ($0+)</a>
+        </div>
       </div>
       <div class="hero-card">
         <img src="/demo-agentrules.gif" onerror="this.src='/cover.jpg'" alt="AgentRules Studio 2027 live recorded workflow demo" class="hero-img" />
       </div>
     </section>
 
-    <section class="studio-grid">
+    <section id="studio-main" class="studio-grid">
       <aside class="panel controls-panel">
         <div class="panel-header">
           <h2 data-i18n="cfgHeading">1. Stack &amp; Guardrails</h2>
@@ -131,24 +136,24 @@
     </section>
 
     <!-- FREE VS PRO WORKFLOW COMPARISON -->
-    <section class="panel" style="margin-top:24px;padding:22px;">
-      <h2 style="margin:0 0 8px 0;">Free Web Generator vs. AgentRules Pro — Built for Maintaining Real Repos</h2>
-      <p style="margin:0 0 14px 0;opacity:0.8;font-size:14px;">The free generator helps you bootstrap a new repo once. AgentRules Pro is built for <strong>safely maintaining existing repos</strong> without breaking custom team rules: preview diffs before writing, preserve custom local blocks, auto-backup before overwriting, and roll back in 1 command.</p>
+    <section id="free-vs-pro" class="panel" style="margin-top:24px;padding:22px;">
+      <h2 style="margin:0 0 8px 0;" data-i18n="cmpTitle">Free Web Generator vs. AgentRules Pro — Built for Maintaining Real Repos</h2>
+      <p style="margin:0 0 14px 0;opacity:0.8;font-size:14px;" data-i18n="cmpSub">The free generator helps you bootstrap a new repo once. AgentRules Pro is built for <strong>safely maintaining existing repos</strong> without breaking custom team rules: preview diffs before writing, preserve custom local blocks, auto-backup before overwriting, and roll back in 1 command.</p>
       <div style="overflow-x:auto;">
         <table style="width:100%;border-collapse:collapse;font-size:13.5px;">
           <thead>
             <tr style="border-bottom:1px solid rgba(148,163,184,0.28);text-align:left;">
-              <th style="padding:10px 8px;">Workflow Step</th>
-              <th style="padding:10px 8px;">Free Web Studio (This Page)</th>
-              <th style="padding:10px 8px;">AgentRules Pro ($12.99 · $6.99 Launch)</th>
+              <th style="padding:10px 8px;" data-i18n="cmpColStep">Workflow Step</th>
+              <th style="padding:10px 8px;" data-i18n="cmpColFree">Free Web Studio (This Page)</th>
+              <th style="padding:10px 8px;" data-i18n="cmpColPro">AgentRules Pro ($12.99 · $6.99 Launch)</th>
             </tr>
           </thead>
           <tbody>
-            <tr style="border-bottom:1px solid rgba(148,163,184,0.14);"><td style="padding:9px 8px;"><strong>Preview Before Overwriting</strong></td><td style="padding:9px 8px;">Manual copy-paste per file</td><td style="padding:9px 8px;"><code>node sync-agent-rules.mjs --diff</code> shows exact line-by-line diff across all 5 IDEs (dry-run)</td></tr>
-            <tr style="border-bottom:1px solid rgba(148,163,184,0.14);"><td style="padding:9px 8px;"><strong>Keep Custom Repo Rules</strong></td><td style="padding:9px 8px;">Manual merge</td><td style="padding:9px 8px;">Auto-preserves <code>&lt;!-- agentrules:custom:start/end --&gt;</code> blocks inside existing IDE files</td></tr>
-            <tr style="border-bottom:1px solid rgba(148,163,184,0.14);"><td style="padding:9px 8px;"><strong>Auto-Backup &amp; 1-Cmd Rollback</strong></td><td style="padding:9px 8px;">Not included</td><td style="padding:9px 8px;">Auto-snapshots into <code>.agentrules-backup/</code> before edits + <code>--restore</code> instant rollback</td></tr>
-            <tr style="border-bottom:1px solid rgba(148,163,184,0.14);"><td style="padding:9px 8px;"><strong>CI Drift Detection</strong></td><td style="padding:9px 8px;">Not included</td><td style="padding:9px 8px;"><code>--check</code> exits 1 in CI if any of the 5 IDE files drift out of sync (incl. GitHub Copilot)</td></tr>
-            <tr><td style="padding:9px 8px;"><strong>Stack Packs &amp; Slash Commands</strong></td><td style="padding:9px 8px;">8 starter presets</td><td style="padding:9px 8px;">12 production stack packs + 24 <code>.claude/commands/*.md</code> + EN/JA guides + unit tests</td></tr>
+            <tr style="border-bottom:1px solid rgba(148,163,184,0.14);"><td style="padding:9px 8px;"><strong data-i18n="cmpR1k">Preview Before Overwriting</strong></td><td style="padding:9px 8px;" data-i18n="cmpR1f">Manual copy-paste per file</td><td style="padding:9px 8px;" data-i18n="cmpR1p"><code>node sync-agent-rules.mjs --diff</code> shows exact line-by-line diff across all 5 IDEs (dry-run)</td></tr>
+            <tr style="border-bottom:1px solid rgba(148,163,184,0.14);"><td style="padding:9px 8px;"><strong data-i18n="cmpR2k">Keep Custom Repo Rules</strong></td><td style="padding:9px 8px;" data-i18n="cmpR2f">Manual merge</td><td style="padding:9px 8px;" data-i18n="cmpR2p">Auto-preserves <code>&lt;!-- agentrules:custom:start/end --&gt;</code> blocks inside existing IDE files</td></tr>
+            <tr style="border-bottom:1px solid rgba(148,163,184,0.14);"><td style="padding:9px 8px;"><strong data-i18n="cmpR3k">Auto-Backup &amp; 1-Cmd Rollback</strong></td><td style="padding:9px 8px;" data-i18n="cmpR3f">Not included</td><td style="padding:9px 8px;" data-i18n="cmpR3p">Auto-snapshots into <code>.agentrules-backup/</code> before edits + <code>--restore</code> instant rollback</td></tr>
+            <tr style="border-bottom:1px solid rgba(148,163,184,0.14);"><td style="padding:9px 8px;"><strong data-i18n="cmpR4k">CI Drift Detection</strong></td><td style="padding:9px 8px;" data-i18n="cmpR4f">Not included</td><td style="padding:9px 8px;" data-i18n="cmpR4p"><code>--check</code> exits 1 in CI if any of the 5 IDE files drift out of sync (incl. GitHub Copilot)</td></tr>
+            <tr><td style="padding:9px 8px;"><strong data-i18n="cmpR5k">Stack Packs &amp; Slash Commands</strong></td><td style="padding:9px 8px;" data-i18n="cmpR5f">8 starter presets</td><td style="padding:9px 8px;" data-i18n="cmpR5p">12 production stack packs + 24 <code>.claude/commands/*.md</code> + EN/JA guides + unit tests</td></tr>
           </tbody>
         </table>
       </div>
@@ -168,10 +173,10 @@
       </div>
       <div class="pro-right">
         <div class="price-box">
-          <div class="price-tag"><span class="price-old">$12.99</span> <strong>$6.99</strong> <span class="price-note">7-day launch (first 10 buyers)</span></div>
+          <div class="price-tag"><span class="price-old">$12.99</span> <strong>$6.99</strong> <span class="price-note" data-i18n="priceNote">7-day launch (first 10 buyers)</span></div>
           <a href="https://singguge.gumroad.com/l/agent-rules-2027-pro/LAUNCH7?utm_source=agentrules_app&utm_medium=cta" target="_blank" rel="noopener" class="btn btn-primary btn-lg btn-full" data-cta="agentrules_pro" data-i18n="proCta">Get AgentRules Pro ($6.99 Launch) →</a>
           <a href="https://singguge.gumroad.com/l/claude-mcp-quickstart-2027?utm_source=agentrules_app&utm_medium=free" target="_blank" rel="noopener" class="btn btn-outline btn-full mt-8" data-cta="dev_quickstart" data-i18n="freeCta">🎁 Grab Free Dev Starter Kit ($0+)</a>
-          <a href="https://singguge.gumroad.com/l/ai-engineering-suite-2027?utm_source=agentrules_app&utm_medium=bundle" target="_blank" rel="noopener" class="btn btn-outline btn-full mt-8" data-cta="suite_3in1">💎 Or All 3 Pro Kits ($39.99)</a>
+          <a href="https://singguge.gumroad.com/l/ai-engineering-suite-2027?utm_source=agentrules_app&utm_medium=bundle" target="_blank" rel="noopener" class="btn btn-outline btn-full mt-8" data-cta="suite_3in1" data-i18n="bundleCta">💎 Or All 3 Pro Kits ($39.99)</a>
           <p class="guarantee" data-i18n="guarantee">Code <code>LAUNCH7</code> valid Dec 27 – Jan 3 (first 10 real buyers) · Regular $12.99 · Instant ZIP download</p>
         </div>
       </div>
