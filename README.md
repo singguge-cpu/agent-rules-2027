@@ -29,6 +29,21 @@ The free Web Studio helps you **generate rules once**. **AgentRules Pro** helps 
 
 ---
 
+## Honest Comparison: Native `AGENTS.md`, Git Symlinks, `rulesync`, and AgentRules
+
+> **When you don't need AgentRules Pro:** If your whole team uses *only* Claude Code (2.1.277+, which natively reads `AGENTS.md` when no `CLAUDE.md` is present) and OpenAI Codex with no Cursor `.mdc` globs and no tool-specific rule overrides, a single plain `AGENTS.md` file is enough.
+
+| Approach | Windows-Safe (No Broken Git Symlinks) | Cursor `.mdc` YAML Frontmatter + Globs | Preserves Existing Per-File Custom Rules | Zero `npm` Dependencies | Automatic Backup & `--restore` | Visual Browser Generator + EN/JA Packs |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Plain `AGENTS.md` only** | ✅ | ❌ | N/A (single file) | ✅ | ❌ | ❌ |
+| **Git symlinks (`CLAUDE.md -> AGENTS.md`)** | ⚠️ Breaks on Windows without Developer Mode | ❌ (identical content only) | ❌ | ✅ | ❌ | ❌ |
+| **`rulesync` (Free Open-Source CLI)** | ✅ | ✅ | Via `.rulesync/` source tree | ❌ (npm package) | ❌ (relies on git) | ❌ |
+| **AgentRules Pro (`$12.99` · `$6.99` Launch)** | ✅ | ✅ | ✅ (`<!-- agentrules:custom:start/end -->` blocks) | ✅ (single plain `.mjs` file) | ✅ (`.agentrules-backup/` + `--restore`) | ✅ (Web/Offline Studio + EN/JA rules) |
+
+`rulesync` is a solid free open-source option if you already manage an npm-based config pipeline across many tools. **AgentRules Pro** is built for developers and small teams who want **one inspectable zero-dependency `.mjs` script**, safe non-destructive updates to existing repo files with automatic rollback, and ready-to-use EN/Japanese engineering guardrails.
+
+---
+
 ## Run Locally (Zero Dependencies)
 
 ```bash
