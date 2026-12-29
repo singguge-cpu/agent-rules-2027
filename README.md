@@ -12,6 +12,8 @@
 
 ![AgentRules real workflow demo](./public/demo-agentrules.gif)
 
+Full verbatim local CLI execution log (`--diff` → auto-backup + custom-block preservation → `--check` drift exit 1 → `--restore` rollback): **[docs/REPRO_MIGRATION_DEMO.md](./docs/REPRO_MIGRATION_DEMO.md)**.
+
 ---
 
 ## Why Free vs. Pro? (First-Time Setup vs. Ongoing Safe Maintenance)
@@ -31,7 +33,7 @@ The free Web Studio helps you **generate rules once**. **AgentRules Pro** helps 
 
 ## Honest Comparison: Native `AGENTS.md`, Git Symlinks, `rulesync`, and AgentRules
 
-> **When you don't need AgentRules Pro:** If your whole team uses *only* Claude Code (2.1.277+, which natively reads `AGENTS.md` when no `CLAUDE.md` is present) and OpenAI Codex with no Cursor `.mdc` globs and no tool-specific rule overrides, a single plain `AGENTS.md` file is enough.
+> **When you don't need AgentRules Pro:** If your whole team uses *only* a single AI coding tool with no Cursor `.mdc` frontmatter/globs and no tool-specific rule overrides, one plain `AGENTS.md` (or `CLAUDE.md`) is enough. Even in late Dec 2026, mixed-tool repos still hit real gaps where Claude Code ignores `AGENTS.md` in `--add-dir` (`#108279`), nested `@`-mentions (`#98796`), and `/code-review` (`#112116`), while Cursor requires `.cursor/rules/*.mdc` frontmatter.
 
 | Approach | Windows-Safe (No Broken Git Symlinks) | Cursor `.mdc` YAML Frontmatter + Globs | Preserves Existing Per-File Custom Rules | Zero `npm` Dependencies | Automatic Backup & `--restore` | Visual Browser Generator + EN/JA Packs |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
