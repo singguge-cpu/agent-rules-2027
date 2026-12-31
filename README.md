@@ -6,6 +6,11 @@
 - **Free AI Coding Starter Kit (`$0+`)**: https://singguge.gumroad.com/l/claude-mcp-quickstart-2027
 - **AgentRules Pro (`$12.99` regular · `$6.99` 7-day launch offer Dec 27 – Jan 3, first 10 buyers with code `LAUNCH7`)**: https://singguge.gumroad.com/l/agent-rules-2027-pro/LAUNCH7
 
+> 🇯🇵 **日本語ユーザーの方へ（Qiita 経由など）**
+> - **無料 Web 版（日本語 UI 自動対応）**：https://agent-rules-2027-977732096673.us-east1.run.app/?lang=ja （ログイン不要・ブラウザ完結で 4〜5 IDE の規則ファイルを一括生成）
+> - **無料 Starter Kit（`$0+`・`QUICKSTART-JP.md` 付）**：https://singguge.gumroad.com/l/claude-mcp-quickstart-2027
+> - **AgentRules Pro（既存リポジトリの安全な継続メンテナンス用）**：`--diff` 差分確認・`<!-- agentrules:custom:start/end -->` 手動設定保護・書き込み前自動バックアップ＆`--restore` ロールバック・CI ドリフト検知 `--check`・日本語エンジニアリング規則パック同梱。**通常 `$12.99` → 2027年1月3日まで先着10名限定 `$6.99`（クーポン `LAUNCH7` 自動適用リンク）**：https://singguge.gumroad.com/l/agent-rules-2027-pro/LAUNCH7
+
 ---
 
 ## Real Recorded Workflow Demo (Web Studio → `--diff` → Backup & Sync → CI `--check` → `--restore`)
@@ -33,12 +38,12 @@ The free Web Studio helps you **generate rules once**. **AgentRules Pro** helps 
 
 ## Honest Comparison: Native `AGENTS.md`, Git Symlinks, `rulesync`, and AgentRules
 
-> **When you don't need AgentRules Pro:** If your whole team uses *only* a single AI coding tool with no Cursor `.mdc` frontmatter/globs and no tool-specific rule overrides, one plain `AGENTS.md` (or `CLAUDE.md`) is enough. Even in late Dec 2026, mixed-tool repos still hit real gaps where Claude Code ignores `AGENTS.md` in `--add-dir` (`#108279`), nested `@`-mentions (`#98796`), and `/code-review` (`#112116`), while Cursor requires `.cursor/rules/*.mdc` frontmatter.
+> **When you don't need AgentRules Pro:** If your whole team uses *only* a single AI coding tool with no Cursor `.mdc` frontmatter/globs and no tool-specific rule overrides, one plain `AGENTS.md` (or `CLAUDE.md`) is enough. Even in late Dec 2026, mixed-tool repos still hit real gaps where Claude Code ignores `AGENTS.md` in `--add-dir` (`#108279`), nested `@`-mentions (`#98796`), and `/code-review` (`#112116`), while symlinks/hardlinks break on Windows *and* trigger macOS sensitive-file/hardlink issues (`claude-code#121617`, `openclaw#236668`).
 
-| Approach | Windows-Safe (No Broken Git Symlinks) | Cursor `.mdc` YAML Frontmatter + Globs | Preserves Existing Per-File Custom Rules | Zero `npm` Dependencies | Automatic Backup & `--restore` | Visual Browser Generator + EN/JA Packs |
+| Approach | Cross-OS Safe (No Windows/macOS Symlink Bugs) | Cursor `.mdc` YAML Frontmatter + Globs | Preserves Existing Per-File Custom Rules | Zero `npm` Dependencies | Automatic Backup & `--restore` | Visual Browser Generator + EN/JA Packs |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Plain `AGENTS.md` only** | ✅ | ❌ | N/A (single file) | ✅ | ❌ | ❌ |
-| **Git symlinks (`CLAUDE.md -> AGENTS.md`)** | ⚠️ Breaks on Windows without Developer Mode | ❌ (identical content only) | ❌ | ✅ | ❌ | ❌ |
+| **Git symlinks (`CLAUDE.md -> AGENTS.md`)** | ⚠️ Breaks on Windows; symlink/hardlink quirks on macOS | ❌ (identical content only) | ❌ | ✅ | ❌ | ❌ |
 | **`rulesync` (Free Open-Source CLI)** | ✅ | ✅ | Via `.rulesync/` source tree | ❌ (npm package) | ❌ (relies on git) | ❌ |
 | **AgentRules Pro (`$12.99` · `$6.99` Launch)** | ✅ | ✅ | ✅ (`<!-- agentrules:custom:start/end -->` blocks) | ✅ (single plain `.mjs` file) | ✅ (`.agentrules-backup/` + `--restore`) | ✅ (Web/Offline Studio + EN/JA rules) |
 
